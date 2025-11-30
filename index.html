@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Compressor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Image Compressor</h1>
+            <p class="subtitle">Compress and resize images directly in your browser</p>
+        </header>
+
+        <main>
+            <!-- File Upload Section -->
+            <section class="upload-section">
+                <h2>Upload Images</h2>
+
+                <!-- File Input -->
+                <div class="file-input-wrapper">
+                    <label for="fileInput" class="file-input-label">
+                        <span>Choose Files</span>
+                    </label>
+                    <input type="file" id="fileInput" accept="image/png,image/jpeg,image/jpg,image/webp" multiple
+                        aria-label="Select image files to compress">
+                </div>
+
+                <!-- Drag and Drop Zone -->
+                <div id="dropZone" class="drop-zone" tabindex="0" role="button"
+                    aria-label="Drag and drop image files here or press Enter to select files">
+                    <div class="drop-zone-content">
+                        <svg class="drop-zone-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                        </svg>
+                        <p class="drop-zone-text">Drag and drop images here</p>
+                        <p class="drop-zone-hint">or paste from clipboard (Ctrl+V / Cmd+V)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Compression Controls Section -->
+            <section class="controls-section">
+                <h2>Compression Settings</h2>
+
+                <div class="controls-grid">
+                    <!-- Quality Control -->
+                    <div class="control-group">
+                        <label for="qualitySlider">
+                            Quality: <span id="qualityValue">0.80</span>
+                        </label>
+                        <input type="range" id="qualitySlider" min="0.1" max="1.0" step="0.05" value="0.8"
+                            aria-describedby="qualityDescription">
+                        <small id="qualityDescription" class="control-hint">
+                            Lower values = smaller file size, lower quality
+                        </small>
+                    </div>
+
+                    <!-- Max Width Control -->
+                    <div class="control-group">
+                        <label for="maxWidth">Max Width (px)</label>
+                        <input type="number" id="maxWidth" placeholder="Original width" min="1"
+                            aria-describedby="widthDescription">
+                        <small id="widthDescription" class="control-hint">
+                            Leave empty to keep original
+                        </small>
+                    </div>
+
+                    <!-- Max Height Control -->
+                    <div class="control-group">
+                        <label for="maxHeight">Max Height (px)</label>
+                        <input type="number" id="maxHeight" placeholder="Original height" min="1"
+                            aria-describedby="heightDescription">
+                        <small id="heightDescription" class="control-hint">
+                            Leave empty to keep original
+                        </small>
+                    </div>
+
+                    <!-- Format Control -->
+                    <div class="control-group">
+                        <label for="formatSelect">Output Format</label>
+                        <select id="formatSelect" aria-describedby="formatDescription">
+                            <option value="auto">Auto (keep original)</option>
+                            <option value="image/jpeg">JPEG</option>
+                            <option value="image/png">PNG</option>
+                            <option value="image/webp">WebP</option>
+                        </select>
+                        <small id="formatDescription" class="control-hint">
+                            Choose output format or keep original
+                        </small>
+                    </div>
+                </div>
+
+                <!-- Compress Button -->
+                <button id="compressBtn" class="btn btn-primary" disabled>
+                    Compress Images
+                </button>
+            </section>
+
+            <!-- File List Section -->
+            <section class="file-list-section">
+                <div class="section-header">
+                    <h2>Images</h2>
+                    <button id="downloadAllBtn" class="btn btn-secondary" disabled>
+                        Download All
+                    </button>
+                </div>
+
+                <div id="fileList" class="file-list" role="list" aria-live="polite">
+                    <p class="empty-state">No images uploaded yet. Upload images to get started.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>All processing happens in your browser. Your images never leave your device.</p>
+        </footer>
+    </div>
+
+    <!-- Optional: Uncomment to enable ZIP download functionality -->
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script> -->
+
+    <script src="app.js"></script>
+</body>
+
+</html>
